@@ -11,10 +11,10 @@ NCA cells and battery packs.
 | Name | GitHub | Role |
 |---|---|---|
 | Adam Hill | atomhil8 | Project Manager / Integration Lead |
-|  |  | Data Engineer |
-|  |  | Numerical Methods Lead |
-|  |  | Software Architect (OOP Lead) |
-|  |  | Quality & Documentation Lead |
+| Sean-Michael King | Sean-Michaels | Data Engineer |
+| Fidel Salazar | salazarfidel370 | Numerical Methods Lead |
+| Asaiah Hubbard | asaiahhubbard-ux | Software Architect (OOP Lead) |
+| Marco Rueda |  | Quality & Documentation Lead |
 
 ## Install
 
