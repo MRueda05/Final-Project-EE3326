@@ -10,7 +10,7 @@ NCA cells and battery packs.
 
 | Name | GitHub | Role |
 |---|---|---|
-|  |  | Project Manager / Integration Lead |
+| Adam Hill | atomhil8 | Project Manager / Integration Lead |
 |  |  | Data Engineer |
 |  |  | Numerical Methods Lead |
 |  |  | Software Architect (OOP Lead) |
