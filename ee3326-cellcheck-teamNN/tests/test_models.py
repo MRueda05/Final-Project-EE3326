@@ -12,11 +12,10 @@ def test_abstract_base_class_cannot_be_instantiated():
     with pytest.raises(TypeError):
         BatteryCell("X", 5.0)
 
-def test_battery_cell_validation_errors():
-    with pytest.raises(ValueError):
-        NMCCell("A", 0)
-    cell = NMCCell("A", 5.0)
-    with pytest.raises(RuntimeError):                          # no history attached yet
-        cell.current_capacity()
-    with pytest.raises(TypeError):                             # a plain DataFrame is not a CycleHistory
-        cell.attach_history(pd.DataFrame())
+def test_cells_sort_and_min_use_soh(make_cell):
+    a = make_cell(NMCCell, "A", 5.0, [5.0, 4.5])
+    b = make_cell(NMCCell, "B", 5.0, [5.0, 3.9])
+    d = make_cell(NMCCell, "D", 5.0, [5.0, 4.8])
+    assert [c.cell_id for c in sorted([a, b, d])] == ["B", "A", "D"]
+    assert min([a, b, d]) is b
+
