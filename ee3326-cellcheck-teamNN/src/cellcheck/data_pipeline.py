@@ -100,13 +100,17 @@ def resistance_growth(df):
     last = ordered.groupby("cell_id")["internal_resistance_mohm"].last()
     return 100.0 * (last - first) / first
 
-
 def soh_pivot(df, cells_df, every=100):
-    tmp = df.merge(cells_df[["cell_id", "nominal_capacity_ah"]], on="cell_id", how="left")
+    if every <= 0:
+        raise ValueError("Cycle interval must be greater than zero")
+
+    tmp = df.merge(cells_df[["cell_id", "nominal_capacity_ah"]],
+                   on="cell_id", how="left")
+
     tmp = tmp[tmp["cycle"] % every == 0].copy()
     tmp["soh"] = 100.0 * tmp["capacity_ah"] / tmp["nominal_capacity_ah"]
-    return tmp.pivot_table(index="cycle", columns="cell_id", values="soh")
 
+    return tmp.pivot_table(index="cycle", columns="cell_id", values="soh")
 class CycleHistory:
     REQUIRED = ("cycle", "capacity_ah", "internal_resistance_mohm", "avg_temp_c")
 
