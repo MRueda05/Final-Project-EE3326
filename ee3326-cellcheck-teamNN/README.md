@@ -1,10 +1,16 @@
 # CellCheck — EV Battery Health Analytics & Remaining-Useful-Life Prediction
 
-EE 3326 — Numerical and Scientific Data Analysis Using Python · Final Group Project · Team NN
+EE 3326 — Numerical and Scientific Data Analysis Using Python · Final Group Project · Team 6
 
-CellCheck cleans lithium-ion cycling data, computes state of health (SOH) and
-resistance growth, and predicts the remaining useful life (RUL) of NMC, LFP and
-NCA cells and battery packs.
+CellCheck analyzes lithium-ion battery cycling data to track state of health (SOH), resistance growth, and remaining useful life (RUL). The project models NMC, LFP, and NCA cells and uses the results to help plan battery maintenance.
+
+## Features
+
+- Cleans cycling data, including duplicate records, missing measurements, zero capacities, and sensor spikes.
+- Calculates cell health and summarizes results by chemistry.
+- Fits degradation curves and predicts the cycle at which a cell reaches end of life.
+- Models cell histories, battery packs, and fleets with Python classes.
+- Produces a fleet report and a replacement plan.
 
 ## Team
 
@@ -16,46 +22,70 @@ NCA cells and battery packs.
 | Asaiah Hubbard | asaiahhubbard-ux | Software Architect (OOP Lead) |
 | Marco Rueda | MRueda05 | Quality & Documentation Lead |
 
-## Install
+## Installation
+
+From the `ee3326-cellcheck-teamNN` project folder, create a Python environment:
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+```
+
+Activate it on Windows:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+Or on macOS or Linux:
+
+```bash
+source .venv/bin/activate
+```
+
+Then install the dependencies:
+
+```bash
 pip install -r requirements.txt
 pip install -e .
 ```
 
-## Run
+## Run the notebook
 
-*Add instructions here once Part F is done (for example `python -m cellcheck.cli`).*
+Start Jupyter from the project folder:
 
-## Test
+```bash
+jupyter notebook
+```
+
+Open `notebooks/EE3326_Final_Project_P4_CellCheck (3).ipynb`, then select **Kernel → Restart & Run All**. The notebook generates the dataset, runs the Parts A–F checks, and demonstrates the fleet report and replacement plan.
+
+## Testing
+
+The notebook’s required Parts A–F checks earned **35/35** in a local run of its code cells.
+
+Run the separate team test suite from the project folder:
 
 ```bash
 pytest -v
 ```
 
-*Paste the final `pytest -v` output here for Milestone 3.*
-
-## Project layout
-
-```
-notebooks/        project notebook (starter + autograder)
-src/cellcheck/
-  basics.py         Parts A & B
-  numerics.py       Part C
-  data_pipeline.py  Part D
-  models.py         Part E
-  cli.py            Part F
-tests/            team pytest suite
-data/             generated CSV files
-docs/             UML diagram and final presentation
-```
+Final `pytest` result:
 
 ## Results
 
-*Add plots and key numbers here.*
+In the notebook’s generated fleet, cell C03 had approximately **76.3% SOH** at cycle 600 and was classified as **End-of-Life**. The replacement plan recommended replacing it now. Results are based on the project’s generated dataset.
+
+## Project layout
+
+```text
+notebooks/         Project notebook and autograder
+src/cellcheck/
+  basics.py        Parts A and B
+  numerics.py      Part C
+  data_pipeline.py Part D
+  models.py        Part E
+  cli.py           Part F
+tests/             Team pytest suite
+```
 
 ## Video
-
-*Add the project video link here for Milestone 4.*
