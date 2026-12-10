@@ -44,3 +44,26 @@ def test_remaining_useful_life():
     caps = np.array([5.0, 4.5, 4.0])
     rul = remaining_useful_life(cycles, caps, nominal_ah=5.0, threshold_pct=80)
     assert rul == pytest.approx(0.0)
+
+
+# Author: Marco Rueda
+def test_rolling_median_sliding_windows():
+    from cellcheck.numerics import rolling_median
+
+    result = rolling_median([1, 5, 2, 8, 3], 3)
+    np.testing.assert_array_equal(result, [2, 5, 3])
+
+
+# Author: Marco Rueda
+def test_predict_eol_cycle_without_positive_root():
+    from cellcheck.numerics import predict_eol_cycle
+
+    result = predict_eol_cycle([0.001, 5], nominal_ah=5)
+    assert np.isnan(result)
+
+# Author: Marco Rueda
+def test_zscore_outliers_constant_signal():
+    from cellcheck.numerics import zscore_outliers
+
+    result = zscore_outliers([4, 4, 4])
+    np.testing.assert_array_equal(result, [False, False, False])
