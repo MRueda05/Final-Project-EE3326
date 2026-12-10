@@ -60,3 +60,10 @@ def test_predict_eol_cycle_without_positive_root():
 
     result = predict_eol_cycle([0.001, 5], nominal_ah=5)
     assert np.isnan(result)
+
+# Author: Marco Rueda
+def test_zscore_outliers_constant_signal():
+    from cellcheck.numerics import zscore_outliers
+
+    result = zscore_outliers([4, 4, 4])
+    np.testing.assert_array_equal(result, [False, False, False])
