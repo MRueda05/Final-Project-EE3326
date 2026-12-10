@@ -3,12 +3,9 @@ from abc import ABC, abstractmethod
 import numpy as np
 import pandas as pd
 
-
 class CycleHistory:
     """The cycling history of one cell."""
-
     REQUIRED = ("cycle", "capacity_ah", "internal_resistance_mohm", "avg_temp_c")
-
     def __init__(self, df):
         missing = [c for c in self.REQUIRED if c not in df.columns]
         if missing:
@@ -32,8 +29,6 @@ class CycleHistory:
 
     def latest(self):
         return self.df.iloc[-1].to_dict()
-
-
 class BatteryCell(ABC):
     """Abstract lithium-ion cell."""
 
@@ -89,8 +84,7 @@ class BatteryCell(ABC):
             self.history.capacity(),
             self.nominal_capacity_ah,
             threshold_pct,
-        )
-
+				)
     def __repr__(self):
         return f"{type(self).__name__}({self.cell_id!r}, {self.nominal_capacity_ah} Ah)"
 
@@ -98,7 +92,6 @@ class BatteryCell(ABC):
         if not isinstance(other, BatteryCell):
             return NotImplemented
         return self.soh() < other.soh()
-
 
 class NMCCell(BatteryCell):
     """Nickel-manganese-cobalt cell."""
@@ -131,7 +124,6 @@ class LFPCell(BatteryCell):
     def max_temp_c(self):
         return 55
 
-
 class NCACell(BatteryCell):
     """Nickel-cobalt-aluminium cell."""
 
@@ -146,7 +138,6 @@ class NCACell(BatteryCell):
     @property
     def max_temp_c(self):
         return 45
-
 
 class BatteryPack:
     """A series-parallel battery pack built from identical-chemistry cells."""
@@ -182,7 +173,6 @@ class BatteryPack:
 
     def __iter__(self):
         return iter(self.cells)
-
 
 class FleetAnalyzer:
     """Manages every cell under test."""
