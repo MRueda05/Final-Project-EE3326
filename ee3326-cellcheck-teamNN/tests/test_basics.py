@@ -1,7 +1,7 @@
 """Unit tests for cellcheck.basics."""
 import pytest
 
-# Author: <Fidel Hubbard>
+# Author: <Fidel Salazar>
 from cellcheck.basics import (
     c_rate,
     charge_time_hours,
